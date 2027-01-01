@@ -1,0 +1,11 @@
+kind : Service
+metadata:
+  name: backend-service
+  namespace: chat-app
+spec:
+  selector:
+    app: backend
+  ports:
+    - protocol: TCP
+      port: 27017
+      targetPort: 27017

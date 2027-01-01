@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend-deployment
+  namespace: chat-app
+  labels:
+    app: frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: frontend
+  template:
+    metadata:
+      labels:
+        app: frontend
+        namespace: chat-appdocker 
+    spec:
+      containers:
+      - name: frontend-container
+        image: rohitatole29/chat-app-frontend:latest
+        ports:
+        - containerPort: 80
+        resources:
+          requests:
+            cpu: "100m"
+            memory: "128Mi"
+          limits:
+            cpu: "500m"
+            memory: "512Mi"
+      env:
+        - name: BACKEND_URL
+          value: "http://backend:5001"
+        - name: NODE_ENV
+          value: "production"
+      
