@@ -30,7 +30,7 @@ services:
       - chat-network
     restart: unless-stopped
 
-  mongo:
+  mongodb:
     image: mongo:latest
     ports:
       - "27017:27017"
